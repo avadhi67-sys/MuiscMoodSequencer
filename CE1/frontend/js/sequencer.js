@@ -1611,11 +1611,14 @@ async function initializeSequencer() {
 
     // If param was provided and song found, auto create flow
     if ((startId || targetMood) && songSelector && songSelector.value) {
-        setTimeout(() => {
-            if (typeof createHarmonicFlow === "function") {
-                createHarmonicFlow();
+        const selectedSong = findSongById(songSelector.value);
+        if (selectedSong) {
+            const flow = createMoodFlow(selectedSong);
+            renderFlow(flow);
+            if (flowStatus) {
+                flowStatus.textContent = `${flow.length} songs • Flow ready`;
             }
-        }, 200);
+        }
     }
 
     console.log(

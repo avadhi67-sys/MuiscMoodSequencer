@@ -69,7 +69,7 @@ async function populateArtistDropdown() {
 
         // Custom profiles from Add Artist
         if (typeof getAllArtistProfiles === "function") {
-            const profiles = getAllArtistProfiles();
+            const profiles = await getAllArtistProfiles();
             profiles.forEach(function(p) {
                 const name = (p.name || "").trim();
                 if (name) {
